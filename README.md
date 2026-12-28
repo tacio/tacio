@@ -14,13 +14,14 @@ Brazil (UTC−3) · open to remote senior and staff data engineering roles · En
 
 [![Cadence dashboard: DAU, WAU, MAU and user lifecycle over GH Archive](https://raw.githubusercontent.com/tacio/cadence/main/docs/dashboard.png)](https://github.com/tacio/cadence)
 
-**GitHub, measured like a startup.** DAU/WAU/MAU, retention and churn over 82M user-days of GH Archive, built with BigQuery, dbt and Looker Studio.
+**GitHub, measured like a startup.** DAU/WAU/MAU, retention and churn over 165M user-days of GH Archive, built with BigQuery, dbt and dbt Charts.
 
-- **96% less data scanned** (443 → 16 GiB) by reading 3 columns and aggregating at the edge. The whole build used about 4% of BigQuery's free monthly tier.
-- **Exact rolling distinct counts in one pass**, instead of expanding 82M rows into 2.3B.
-- **34 dbt tests**, including business-rule invariants such as DAU ≤ WAU ≤ MAU and lifecycle states that always add up.
+- **0.73 GiB billed per daily run.** Incremental dbt models reload two days of a 165M-row table, and any query without a date filter fails instead of scanning it all.
+- **A broken source, caught and measured.** GH Archive's daily totals looked steady in 2026, but the event mix and independent star counts showed it was losing most events. I moved the analysis to the last months before the break.
+- **Exact rolling distinct counts in one pass**, instead of expanding 165M rows into 4.6B.
+- **68 dbt tests**, including business-rule invariants such as DAU ≤ WAU ≤ MAU and lifecycle states that always add up.
 
-[Live dashboard](https://datastudio.google.com/reporting/58b14bde-d917-4609-bb66-40aceed57d6e) · [dbt docs and lineage](https://tacio.github.io/cadence/dbt/) · [Repository](https://github.com/tacio/cadence)
+[Dashboard](https://tacio.github.io/cadence/dashboard/) · [dbt docs and lineage](https://tacio.github.io/cadence/dbt/) · [Repository](https://github.com/tacio/cadence)
 
 ## More engineering
 
